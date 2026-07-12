@@ -1,5 +1,5 @@
 {
-  "welcomeMessage": "Welcome to Astro AI",
+  "welcomeMessage": "Welcome to EduQuest AI",
   "welcomeDescription": "Your personal AI assistant for smarter education.",
   "askAstro_title": "Ask Astro",
   "askAstro_description": "Ask any question and get expert academic explanations.",
@@ -7,7 +7,7 @@
   "askAstro_cardDescription": "I can explain complex topics, solve problems, or help with homework.",
   "askAstro_question_label": "Your Question",
   "askAstro_question_placeholder": "Type your question here...",
-  "askAstro_submit_button": "Ask Astro AI",
+  "askAstro_submit_button": "Ask EduQuest AI",
   "generating_button": "Generating...",
   "askAstro_answer_title": "Astro's Explanation",
   "askAstro_answer_description": "Here is what I found for you:",

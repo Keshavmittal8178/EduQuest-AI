@@ -172,7 +172,7 @@ export default function WorksheetCreatorPage() {
                         <div className="p-2 bg-primary/10 rounded-lg"><FileText className="text-primary w-6 h-6" /></div>
                         <div>
                             <CardTitle className="font-headline text-2xl">{worksheet?.title || "Worksheet Preview"}</CardTitle>
-                            <CardDescription>Created with Astro AI Assistant</CardDescription>
+                            <CardDescription>Created with EduQuest AI Assistant</CardDescription>
                         </div>
                     </div>
                     {worksheet && (
@@ -242,7 +242,7 @@ export default function WorksheetCreatorPage() {
               </CardContent>
               {worksheet && (
                 <div className="p-6 bg-muted/10 border-t text-center text-[10px] text-muted-foreground italic print:block hidden">
-                    Property of Astro AI Educational Suite. All rights reserved.
+                    Property of EduQuest AI Educational Suite. All rights reserved.
                 </div>
               )}
             </Card>

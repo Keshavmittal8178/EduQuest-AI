@@ -1,7 +1,7 @@
-# 🌌 Astro AI: Your Personal AI Assistant for Smarter Education
+# 🌌 EduQuest AI: Your Personal AI Assistant for Smarter Education
 
 <div align="center">
-  <img src="public/image.png" alt="Astro AI Logo" width="180"/>
+  <img src="public/image.png" alt="EduQuest AI Logo" width="180"/>
   <h3>Empowering Teachers, Inspiring Students</h3>
 
   [![Next.js](https://img.shields.io/badge/Next.js-15.3.3-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
@@ -14,15 +14,15 @@
 
 ## 🎯 Overview
 
-**Astro-Ai is a privacy-focused educational platform utilizing a custom fine-tuned Large Language Model. Built with Next.js and a Python backend, it ensures cloud-independent, local execution. The system leverages rigorous dataset splits and performance optimization to deliver secure, AI-driven features like automated quizzes and speech recognition.**
+**EduQuest AI is a privacy-focused educational platform utilizing a custom fine-tuned Large Language Model. Built with Next.js and a Python backend, it ensures cloud-independent, local execution. The system leverages rigorous dataset splits and performance optimization to deliver secure, AI-driven features like automated quizzes and speech recognition.**
 
-Astro AI is designed to streamline teaching workflows and personalize student learning by providing tools ranging from automated grading to intelligent content generation—all functioning entirely securely on local hardware.
+EduQuest AI is designed to streamline teaching workflows and personalize student learning by providing tools ranging from automated grading to intelligent content generation—all functioning entirely securely on local hardware.
 
 ---
 
 ## 🧠 Model Architecture & Methodology
 
-Astro AI is built around a custom-trained local inference pipeline designed for data privacy and high performance without relying on external cloud APIs.
+EduQuest AI is built around a custom-trained local inference pipeline designed for data privacy and high performance without relying on external cloud APIs.
 
 ### 📊 Dataset & Fine-Tuning
 Our custom LLM (TinyLlama-1.1B) was fine-tuned specifically for educational contexts.
@@ -100,7 +100,7 @@ py -3.12 ai_server.py
 
 ## 📂 Project Structure & Research Scripts
 
-Astro AI includes a comprehensive suite of scripts used for research, reporting, and dataset generation:
+EduQuest AI includes a comprehensive suite of scripts used for research, reporting, and dataset generation:
 
 ```bash
 ├── src/

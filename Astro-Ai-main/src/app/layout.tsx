@@ -19,7 +19,7 @@ import { LanguageProvider } from '@/context/language-context';
 import { AuthProvider } from '@/context/auth-context';
 
 export const metadata: Metadata = {
-  title: 'Astro AI',
+  title: 'EduQuest AI',
   description: 'Your AI-powered assistant for education.',
 };
 

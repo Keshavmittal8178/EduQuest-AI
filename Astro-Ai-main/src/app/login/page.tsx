@@ -130,8 +130,8 @@ export default function LoginPage() {
     <div className="flex items-center justify-center min-h-screen">
       <Card className="w-full max-w-lg shadow-2xl rounded-2xl border-0 bg-white/90 backdrop-blur-md transition-transform duration-300 ease-in-out hover:scale-105 animate-fade-in">
         <CardHeader className="flex flex-col items-center gap-2 pb-0">
-          <img src="/1753127637.jpeg" alt="Astro AI Logo" className={`w-24 h-24 mb-2 rounded-full shadow-lg border-4 border-blue-100 transition-transform duration-700 ${logoBounce ? 'animate-bounce' : ''}`} />
-          <CardTitle className="text-3xl font-headline font-bold text-gray-800">Astro AI</CardTitle>
+          <img src="/1753127637.jpeg?v=2" alt="EduQuest AI Logo" className={`w-24 h-24 mb-2 rounded-full shadow-lg border-4 border-blue-100 transition-transform duration-700 ${logoBounce ? 'animate-bounce' : ''}`} />
+          <CardTitle className="text-3xl font-headline font-bold text-gray-800">EduQuest AI</CardTitle>
           <CardDescription className="text-base text-gray-500 mb-2">AI for Education</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6 pt-0">

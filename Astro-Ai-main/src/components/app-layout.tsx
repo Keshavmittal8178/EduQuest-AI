@@ -210,8 +210,8 @@ const MainSidebar = React.memo(function MainSidebar() {
         <div className="flex items-center justify-center py-4">
           <Link href="/" className="flex items-center justify-center w-full px-2">
             <Image 
-              src="/image.png" 
-              alt="Astro AI" 
+              src="/image.png?v=2" 
+              alt="EduQuest AI" 
               width={250} 
               height={100} 
               className="h-20 sm:h-24 w-auto object-contain transition-all duration-300 hover:scale-105"
@@ -305,7 +305,7 @@ function Header() {
             {!isGetStartedPage && (
                 <div className="flex-1 flex justify-center md:justify-start md:ml-16">
                     <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black tracking-tight text-primary font-sans uppercase select-none drop-shadow-sm transition-all duration-200 hover:scale-105">
-                        ASTRO AI
+                        EDUQUEST AI
                     </h1>
                 </div>
             )}
