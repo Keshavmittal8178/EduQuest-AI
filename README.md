@@ -37,7 +37,7 @@ The local FastAPI inference server utilizes robust PyTorch and CUDA optimization
 
 ## ✨ Core Features
 
-### 🤖 Ask Astro (Academic Tutor)
+### 🤖 Ask EduQuest (Academic Tutor)
 *   **Intelligent Explanations**: Grade-appropriate, detailed answers to academic questions.
 *   **Multi-language Support**: Fully localized in English, Hindi, Bengali, Bhojpuri, Tamil, Telugu, and more.
 *   **Speech Integration**: Integrated Text-to-Speech (TTS) and Speech Recognition for hands-free learning.
@@ -76,7 +76,7 @@ The local FastAPI inference server utilizes robust PyTorch and CUDA optimization
 ```bash
 # Clone the repository
 git clone <repository-url>
-cd Astro-Ai-main
+cd eduquest-ai-main
 
 # Install dependencies
 npm install
