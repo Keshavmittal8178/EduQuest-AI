@@ -32,10 +32,10 @@ export async function createMentorshipPlan(input: CreateMentorshipPlanInput): Pr
     STRICT RULE: All content (planTitle, goals, suggestedActivities, progressCheck) MUST be in ${targetLang}.
     Return ONLY valid JSON.`;
 
-    // 1. Try Gemini REST (v1beta with gemini-2.0-flash)
+    // 1. Try Gemini REST (v1beta with gemini-2.5-flash)
     try {
-        console.log(`📡 Calling Gemini REST for Mentorship Plan: ${input.studentName}...`);
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
+        console.log(`🚀 [System] Calling Gemini REST for Mentorship Plan...`);
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
         
         const response = await fetch(url, {
             method: 'POST',

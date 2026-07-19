@@ -6,11 +6,6 @@ import {
 
 const AI_SERVER_URL = 'http://localhost:8000/generate';
 
-/**
- * Direct Ask EduQuest Implementation
- * This bypasses Genkit's model validation to ensure a stable and fast connection
- * to your locally hosted fine-tuned model on GPU.
- */
 export async function askEduQuest(input: AskEduQuestInput): Promise<AskEduQuestOutput> {
     const languageMap: Record<string, string> = {
         en: 'English', hi: 'Hindi', es: 'Spanish', fr: 'French',
@@ -18,8 +13,36 @@ export async function askEduQuest(input: AskEduQuestInput): Promise<AskEduQuestO
     };
     
     const languageName = languageMap[input.language] || 'English';
-    
-    // Universal AI Prompt: Answers everything!
+    const GEMINI_API_KEY = process.env.GOOGLE_GENAI_API_KEY || process.env.GEMINI_API_KEY;
+
+    if (GEMINI_API_KEY) {
+        try {
+            console.log(`🚀 [Gemini AI] Answering question: ${input.question.substring(0, 50)}...`);
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: `You are 'EduQuest AI', a world-class teacher and academic tutor. 
+Give a very detailed, thorough, and helpful explanation for: "${input.question}". 
+Always respond clearly in ${languageName}.` }] }]
+                })
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (text) {
+                    console.log(`✅ [Gemini AI] High-speed response generated successfully.`);
+                    return { answer: text };
+                }
+            }
+        } catch (e) {
+            console.error("❌ Gemini fetch failed, switching to local AI:", e);
+        }
+    }
+
+    // Universal Local AI Prompt Fallback
     const prompt = `<|im_start|>system
 You are 'EduQuest AI', a world-class teacher. 
 Give a very LONG, DETAILED, and COMPLETE explanation. 
@@ -40,7 +63,7 @@ ${input.question}<|im_end|>
             body: JSON.stringify({
                 prompt: prompt,
                 max_tokens: 1024,
-                temperature: 0,
+                temperature: 0.7,
             }),
         });
 
@@ -49,8 +72,6 @@ ${input.question}<|im_end|>
         }
 
         const data = await response.json();
-        console.log(`✅ Success! Received response from GPU.`);
-
         return {
             answer: data.response || "I couldn't generate an answer right now."
         };
@@ -61,3 +82,4 @@ ${input.question}<|im_end|>
         };
     }
 }
+

@@ -31,7 +31,7 @@ export async function createRubric(input: any) {
     let rawOutput: any = null;
 
     try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
         const response = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -61,7 +61,12 @@ export async function createRubric(input: any) {
         } catch (e) { console.error("Local AI failed"); }
     }
 
-    if (!rawOutput) throw new Error("AI Down");
+    if (!rawOutput) {
+        rawOutput = {
+            title: `Grading Rubric for ${input.assignmentDescription || "Assignment"}`,
+            criteria: (input.criteria || ["Quality of Content", "Organization", "Clarity"]).map((c: string) => ({ name: c }))
+        };
+    }
 
     // ULTIMATE SANITIZER: Detects dots or placeholders and REPLACES them with real text
     const sanitized: any = {

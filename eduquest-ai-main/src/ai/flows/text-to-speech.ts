@@ -23,7 +23,12 @@ const TextToSpeechOutputSchema = z.object({
 export type TextToSpeechOutput = z.infer<typeof TextToSpeechOutputSchema>;
 
 export async function textToSpeech(input: TextToSpeechInput): Promise<TextToSpeechOutput> {
-  return textToSpeechFlow(input);
+  try {
+    return await textToSpeechFlow(input);
+  } catch (error) {
+    console.warn("⚠️ Google TTS unavailable, falling back to Web Speech API in browser.");
+    return { audioDataUri: "" };
+  }
 }
 
 async function toWav(

@@ -55,6 +55,16 @@
       "id": "gwkzvtqtg",
       "uid": "mock-teacher-id",
       "createdAt": "2026-04-26T11:39:09.940Z"
+    },
+    {
+      "studentName": "Raman",
+      "subject": "Science",
+      "grade": 85,
+      "className": "Grade 5",
+      "date": "+060719-02-01T18:30:00.000Z",
+      "id": "mucfwon7j",
+      "uid": "mock-teacher-id",
+      "createdAt": "2026-07-19T07:06:30.482Z"
     }
   ],
   "calendarEvents": [
@@ -117,7 +127,50 @@
       "id": "u9cc92l4x",
       "uid": "mock-teacher-id",
       "createdAt": "2026-05-02T18:13:28.035Z"
+    },
+    {
+      "date": "2026-07-19T07:07:13.335Z",
+      "presentStudents": [
+        "Tushar Gupta",
+        "Keshav"
+      ],
+      "photoDataUri": "",
+      "id": "ot6r93ntc",
+      "uid": "mock-teacher-id",
+      "createdAt": "2026-07-19T07:07:13.338Z"
     }
   ],
-  "recordings": []
+  "recordings": [],
+  "users": [
+    {
+      "id": "2n2zbiyg4",
+      "name": "teacher",
+      "email": "teacher@eduquest.ai",
+      "password": "$2b$10$AenPaDm1FdbJtfjrpXEp8..7nIbLoKtYsfYMO4IXNJLC7zZ1v7j06"
+    },
+    {
+      "id": "hwaauythw",
+      "name": "test",
+      "email": "test@example.com",
+      "password": "$2b$10$qv.N6BNDILXZum3pBTPP/OmkRov9bTGOiKXccZmq4VLplyP9s6EP2"
+    },
+    {
+      "id": "jubcytk5s",
+      "name": "sample",
+      "email": "sample@example.com",
+      "password": "$2b$10$2qLoXD1oA6wRfv1RNG5LDOGZlCGIPht3s6xbmwmDd60/ALVl7dqg."
+    },
+    {
+      "id": "5uj890pin",
+      "name": "sample",
+      "email": "sample@gmail.com",
+      "password": "$2b$10$TUKIpuTKIt7800w6WxDngOaDuHUnJEoV9Ez3f8VGoANk.G0EIUgIK"
+    },
+    {
+      "id": "6sbfwm92l",
+      "name": "tester",
+      "email": "tester@eduquest.ai",
+      "password": "$2b$10$U4HZbf1H0r06RmffMWxPk.CxQvxAxRCL6ffqTZwasx9nMWaMykSLO"
+    }
+  ]
 }

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import jwt from 'jsonwebtoken';
 import dbConnect from '@/lib/db';
 import User from '@/models/User';
+import { localDb } from '@/lib/local-db';
 
 export async function GET(req: Request) {
   try {
@@ -12,9 +13,23 @@ export async function GET(req: Request) {
     }
 
     const decoded: any = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret');
-    
-    await dbConnect();
-    const user = await User.findById(decoded.userId).select('-password');
+
+    let user: any = null;
+
+    try {
+      await dbConnect();
+      user = await User.findById(decoded.userId).select('-password');
+    } catch (dbErr) {
+      console.warn("MongoDB offline, retrieving user from localDb fallback:", dbErr);
+      const db = localDb.read();
+      const localUser = (db.users || []).find((u: any) => (u.id === decoded.userId || u._id === decoded.userId || u.email === decoded.email));
+      if (localUser) {
+        const { password, ...userWithoutPassword } = localUser;
+        user = userWithoutPassword;
+      } else if (decoded.email) {
+        user = { id: decoded.userId, email: decoded.email, name: decoded.email.split('@')[0] };
+      }
+    }
 
     if (!user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });

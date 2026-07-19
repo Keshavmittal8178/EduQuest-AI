@@ -21,7 +21,7 @@ export async function adaptContentGradeLevel(input: { content: string, gradeLeve
     // 1. Try Gemini REST (Best Quality)
     try {
         console.log(`🚀 [System] Adapting content to Grade ${input.gradeLevel} using Gemini...`);
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
         const response = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
