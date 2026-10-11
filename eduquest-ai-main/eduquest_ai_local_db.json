@@ -1,0 +1,15 @@
+{
+  "students": [],
+  "grades": [],
+  "calendarEvents": [],
+  "attendance": [],
+  "recordings": [],
+  "users": [
+    {
+      "id": "ym5ldp0im",
+      "name": "aggsahab123",
+      "email": "aggsahab123@gmail.com",
+      "password": "$2b$10$TpUISu7./vKc1oEXasKLJu9vsYQ9XqR3ZDFtv/OHZgF3xzjh66lqi"
+    }
+  ]
+}
